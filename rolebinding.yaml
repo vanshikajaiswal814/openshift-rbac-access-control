@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pod-reader-binding
+  namespace: vanshika-devops-dev
+subjects:
+- kind: ServiceAccount
+  name: devops-sa
+  namespace: vanshika-devops-dev
+
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pod-reader
